@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: mcp
+
+  ai:
+    mcp:
+      client:
+        type: sync
+        stdio:
+          connections:
+#            coinmarketcap:
+#              command: node
+#              args:
+#                - /home/delmas/IdeaProjects/coinmarketcap-mcp/index.js
+#              env:
+#                COINMARKETCAP_API_KEY: your-key-here
+#                SUBSCRIPTION_LEVEL: Basic
+            crypto-feargreed-mcp:
+              command: /home/delmas/.local/bin/uv
+              args:
+                - --directory
+                - /home/delmas/IdeaProjects/crypto-feargreed-mcp
+                - run
+                - main.py
+            crypto-indicators-mcp:
+              command: /home/delmas/.nvm/versions/node/v22.19.0/bin/node
+              args:
+                - /home/delmas/IdeaProjects/crypto-indicators-mcp/index.js
+              env:
+                EXCHANGE_NAME: binance
+            crypto-sentiment-mcp:
+              command: /home/delmas/.local/bin/uv
+              args:
+                - --directory
+                - /home/delmas/IdeaProjects/crypto-sentiment-mcp
+                - run
+                - main.py
+              env:
+                SANTIMENT_API_KEY: ${SANTIMENT_API_KEY}
+
+
+    openai:
+      api-key: ${OPEN_AI_KEY}
+      chat:
+        options:
+          temperature: 1
+          model: ${SPRING_AI_MODEL}
+  datasource:
+    url: jdbc:postgresql://localhost:5431/data_mcp_DB
+    username: data_mcp
+    password: data_mcp
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+logging:
+  level:
+    org:
+      springframework:
+        ai:
+          mcp: TRACE
+    io:
+      modelcontextprotocol: TRACE
+server:
+  port: 8082
