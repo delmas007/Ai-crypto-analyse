@@ -63,3 +63,8 @@ logging:
       modelcontextprotocol: TRACE
 server:
   port: 8082
+
+telegram:
+  bot:
+    token: ${BOT_TOKEN}
+    username: ${BOT_USERNAME}
